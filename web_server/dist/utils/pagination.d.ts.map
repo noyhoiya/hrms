@@ -1,0 +1,1 @@
+{"version":3,"file":"pagination.d.ts","sourceRoot":"","sources":["../../src/utils/pagination.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,eAAe,EAAE,gBAAgB,EAAE,kBAAkB,EAAE,MAAM,0BAA0B,CAAC;AAEjG,eAAO,MAAM,mBAAmB,GAAI,OAAO,eAAe,KAAG,gBAa5D,CAAC;AAEF,eAAO,MAAM,wBAAwB,GAAI,CAAC,EACxC,MAAM,CAAC,EAAE,EACT,YAAY,MAAM,EAClB,QAAQ,gBAAgB,KACvB,kBAAkB,CAAC,CAAC,CActB,CAAC"}

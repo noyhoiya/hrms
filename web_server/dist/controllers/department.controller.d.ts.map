@@ -1,0 +1,1 @@
+{"version":3,"file":"department.controller.d.ts","sourceRoot":"","sources":["../../src/controllers/department.controller.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAO5C,cAAM,oBAAoB;IACf,gBAAgB,8EASpB;IAEI,cAAc,8EA6CnB;IAEK,qBAAqB,8EA4BzB;IAEI,iBAAiB,8EAqBtB;IAEK,gBAAgB,8EAUpB;IAEF;;MAEE;IACH,OAAO,CAAC,mBAAmB;CAyB9B;;AAED,wBAAuC"}

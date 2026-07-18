@@ -1,0 +1,65 @@
+import * as Sequelize from 'sequelize';
+import { Model, Optional } from 'sequelize';
+import type { attendance_correction, attendance_correctionId } from './attendance_correction';
+import type { employee, employeeId } from './employee';
+export interface attendance_recordAttributes {
+    record_id: number;
+    employee_id?: number;
+    date: string;
+    clock_in?: Date;
+    clock_out?: Date;
+    status?: 'Present' | 'Absent' | 'Late' | 'Half Day' | 'On Leave';
+    total_worked_hours?: number;
+    late_minutes?: number;
+    early_departure_minutes?: number;
+    overtime_hours?: number;
+    notes?: string;
+    approved_by?: number;
+    approved_at?: Date;
+    created_at?: Date;
+    updated_at?: Date;
+    is_deleted?: number;
+}
+export type attendance_recordPk = "record_id";
+export type attendance_recordId = attendance_record[attendance_recordPk];
+export type attendance_recordOptionalAttributes = "record_id" | "employee_id" | "clock_in" | "clock_out" | "status" | "total_worked_hours" | "late_minutes" | "early_departure_minutes" | "overtime_hours" | "notes" | "approved_by" | "approved_at" | "created_at" | "updated_at" | "is_deleted";
+export type attendance_recordCreationAttributes = Optional<attendance_recordAttributes, attendance_recordOptionalAttributes>;
+export declare class attendance_record extends Model<attendance_recordAttributes, attendance_recordCreationAttributes> implements attendance_recordAttributes {
+    record_id: number;
+    employee_id?: number;
+    date: string;
+    clock_in?: Date;
+    clock_out?: Date;
+    status?: 'Present' | 'Absent' | 'Late' | 'Half Day' | 'On Leave';
+    total_worked_hours?: number;
+    late_minutes?: number;
+    early_departure_minutes?: number;
+    overtime_hours?: number;
+    notes?: string;
+    approved_by?: number;
+    approved_at?: Date;
+    created_at?: Date;
+    updated_at?: Date;
+    is_deleted?: number;
+    attendance_corrections: attendance_correction[];
+    getAttendance_corrections: Sequelize.HasManyGetAssociationsMixin<attendance_correction>;
+    setAttendance_corrections: Sequelize.HasManySetAssociationsMixin<attendance_correction, attendance_correctionId>;
+    addAttendance_correction: Sequelize.HasManyAddAssociationMixin<attendance_correction, attendance_correctionId>;
+    addAttendance_corrections: Sequelize.HasManyAddAssociationsMixin<attendance_correction, attendance_correctionId>;
+    createAttendance_correction: Sequelize.HasManyCreateAssociationMixin<attendance_correction>;
+    removeAttendance_correction: Sequelize.HasManyRemoveAssociationMixin<attendance_correction, attendance_correctionId>;
+    removeAttendance_corrections: Sequelize.HasManyRemoveAssociationsMixin<attendance_correction, attendance_correctionId>;
+    hasAttendance_correction: Sequelize.HasManyHasAssociationMixin<attendance_correction, attendance_correctionId>;
+    hasAttendance_corrections: Sequelize.HasManyHasAssociationsMixin<attendance_correction, attendance_correctionId>;
+    countAttendance_corrections: Sequelize.HasManyCountAssociationsMixin;
+    employee: employee;
+    getEmployee: Sequelize.BelongsToGetAssociationMixin<employee>;
+    setEmployee: Sequelize.BelongsToSetAssociationMixin<employee, employeeId>;
+    createEmployee: Sequelize.BelongsToCreateAssociationMixin<employee>;
+    approved_by_employee: employee;
+    getApproved_by_employee: Sequelize.BelongsToGetAssociationMixin<employee>;
+    setApproved_by_employee: Sequelize.BelongsToSetAssociationMixin<employee, employeeId>;
+    createApproved_by_employee: Sequelize.BelongsToCreateAssociationMixin<employee>;
+    static initModel(sequelize: Sequelize.Sequelize): typeof attendance_record;
+}
+//# sourceMappingURL=attendance_record.d.ts.map

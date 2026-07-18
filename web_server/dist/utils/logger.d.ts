@@ -1,0 +1,3 @@
+import log4js from 'log4js';
+export declare const logger: log4js.Logger;
+//# sourceMappingURL=logger.d.ts.map

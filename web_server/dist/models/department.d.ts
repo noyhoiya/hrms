@@ -1,0 +1,68 @@
+import * as Sequelize from 'sequelize';
+import { Model, Optional } from 'sequelize';
+import type { employee, employeeId } from './employee';
+import type { leave_approver, leave_approverId } from './leave_approver';
+import type { position, positionId } from './position';
+export interface departmentAttributes {
+    department_id: number;
+    department_name: string;
+    manager_id?: number;
+    location?: string;
+    description?: string;
+    is_active?: number;
+    created_at?: Date;
+    updated_at?: Date;
+}
+export type departmentPk = "department_id";
+export type departmentId = department[departmentPk];
+export type departmentOptionalAttributes = "department_id" | "manager_id" | "location" | "description" | "created_at" | "updated_at";
+export type departmentCreationAttributes = Optional<departmentAttributes, departmentOptionalAttributes>;
+export declare class department extends Model<departmentAttributes, departmentCreationAttributes> implements departmentAttributes {
+    department_id: number;
+    department_name: string;
+    manager_id?: number;
+    location?: string;
+    description?: string;
+    is_active?: number;
+    created_at?: Date;
+    updated_at?: Date;
+    employees: employee[];
+    getEmployees: Sequelize.HasManyGetAssociationsMixin<employee>;
+    setEmployees: Sequelize.HasManySetAssociationsMixin<employee, employeeId>;
+    addEmployee: Sequelize.HasManyAddAssociationMixin<employee, employeeId>;
+    addEmployees: Sequelize.HasManyAddAssociationsMixin<employee, employeeId>;
+    createEmployee: Sequelize.HasManyCreateAssociationMixin<employee>;
+    removeEmployee: Sequelize.HasManyRemoveAssociationMixin<employee, employeeId>;
+    removeEmployees: Sequelize.HasManyRemoveAssociationsMixin<employee, employeeId>;
+    hasEmployee: Sequelize.HasManyHasAssociationMixin<employee, employeeId>;
+    hasEmployees: Sequelize.HasManyHasAssociationsMixin<employee, employeeId>;
+    countEmployees: Sequelize.HasManyCountAssociationsMixin;
+    leave_approvers: leave_approver[];
+    getLeave_approvers: Sequelize.HasManyGetAssociationsMixin<leave_approver>;
+    setLeave_approvers: Sequelize.HasManySetAssociationsMixin<leave_approver, leave_approverId>;
+    addLeave_approver: Sequelize.HasManyAddAssociationMixin<leave_approver, leave_approverId>;
+    addLeave_approvers: Sequelize.HasManyAddAssociationsMixin<leave_approver, leave_approverId>;
+    createLeave_approver: Sequelize.HasManyCreateAssociationMixin<leave_approver>;
+    removeLeave_approver: Sequelize.HasManyRemoveAssociationMixin<leave_approver, leave_approverId>;
+    removeLeave_approvers: Sequelize.HasManyRemoveAssociationsMixin<leave_approver, leave_approverId>;
+    hasLeave_approver: Sequelize.HasManyHasAssociationMixin<leave_approver, leave_approverId>;
+    hasLeave_approvers: Sequelize.HasManyHasAssociationsMixin<leave_approver, leave_approverId>;
+    countLeave_approvers: Sequelize.HasManyCountAssociationsMixin;
+    positions: position[];
+    getPositions: Sequelize.HasManyGetAssociationsMixin<position>;
+    setPositions: Sequelize.HasManySetAssociationsMixin<position, positionId>;
+    addPosition: Sequelize.HasManyAddAssociationMixin<position, positionId>;
+    addPositions: Sequelize.HasManyAddAssociationsMixin<position, positionId>;
+    createPosition: Sequelize.HasManyCreateAssociationMixin<position>;
+    removePosition: Sequelize.HasManyRemoveAssociationMixin<position, positionId>;
+    removePositions: Sequelize.HasManyRemoveAssociationsMixin<position, positionId>;
+    hasPosition: Sequelize.HasManyHasAssociationMixin<position, positionId>;
+    hasPositions: Sequelize.HasManyHasAssociationsMixin<position, positionId>;
+    countPositions: Sequelize.HasManyCountAssociationsMixin;
+    manager: employee;
+    getManager: Sequelize.BelongsToGetAssociationMixin<employee>;
+    setManager: Sequelize.BelongsToSetAssociationMixin<employee, employeeId>;
+    createManager: Sequelize.BelongsToCreateAssociationMixin<employee>;
+    static initModel(sequelize: Sequelize.Sequelize): typeof department;
+}
+//# sourceMappingURL=department.d.ts.map
